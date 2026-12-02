@@ -56,6 +56,15 @@ end
 
 ## Quick start
 
+##### sysctl
+
+The [setcred(2)](https://man.freebsd.org/setcred) 
+system call is restricted to root (dropping privileges)
+and binaries who are added to `security.mac.do.exec_paths` 
+with a matching rule for the desired transition in 
+`security.mac.do.rules`. Otherwise errno may
+be set and it will surface as a `SystemCallError`. 
+
 ##### SetCred.set
 
 The [SetCred.set]() method transitions
