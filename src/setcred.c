@@ -41,7 +41,8 @@
 static mrb_value
 mrb_setcred_key_to_s(mrb_state *mrb, mrb_value key)
 {
-  if (mrb_symbol_p(key)) return mrb_sym_str(mrb, mrb_symbol(key));
+  if (mrb_symbol_p(key))
+    return mrb_sym_str(mrb, mrb_symbol(key));
   return mrb_string_type(mrb, key);
 }
 
