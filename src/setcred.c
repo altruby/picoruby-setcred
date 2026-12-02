@@ -8,11 +8,10 @@
 **       *wcred, size_t size);
 **
 ** The flags argument selects which credentials to
-** change.  The credentials given to SetCred.set()
-** imply their own flags, which are OR'ed with any
-** explicitly requested ones, and the size argument
-** is always the size of the struct setcred that
-** was filled in and passed along.
+** change and is implied by the credentials given to
+** SetCred.set(); the size argument is always the
+** size of the struct setcred that was filled in and
+** passed along.
 */
 
 #include <sys/types.h>
@@ -115,26 +114,22 @@ mrb_setcred_label(mrb_state *mrb, mrb_value val)
 ** atomically.
 **
 ** Credentials are named by a Symbol or a String
-** key; the flags that setcred(2) needs are inferred
-** from the keys that are present, then OR'ed with
-** flags.
+** key, and each one adds the flag that setcred(2)
+** needs to change it.
 */
 static mrb_value
 mrb_setcred_set(mrb_state *mrb, mrb_value self)
 {
   struct setcred wcred = SETCRED_INITIALIZER;
   mrb_value hash, keys, groups_val, label_val;
-  mrb_int flags = 0, len, i;
+  mrb_int len, i;
   gid_t *groups = NULL;
   mac_t label = NULL;
+  u_int flags = 0;
   int e;
 
   (void)self;
-  mrb_get_args(mrb, "H|i", &hash, &flags);
-
-  if (flags < 0 || (uint64_t)flags > UINT32_MAX) {
-    mrb_raisef(mrb, E_ARGUMENT_ERROR, "flags is out of range: %i", flags);
-  }
+  mrb_get_args(mrb, "H", &hash);
 
   groups_val = label_val = mrb_nil_value();
 
@@ -202,7 +197,7 @@ mrb_setcred_set(mrb_state *mrb, mrb_value self)
     wcred.sc_supp_groups_nb = (u_int)nb;
   }
 
-  if (setcred((u_int)flags, &wcred, sizeof(wcred)) == -1) {
+  if (setcred(flags, &wcred, sizeof(wcred)) == -1) {
     e = errno;
     mrb_free(mrb, groups);
     if (label) mac_free(label);
@@ -250,7 +245,7 @@ mrb_picoruby_setcred_gem_init(mrb_state *mrb)
 
   setcred_cls = mrb_define_class(mrb, "SetCred", mrb->object_class);
   mrb_define_class_method(mrb, setcred_cls, "set", mrb_setcred_set,
-                          MRB_ARGS_ARG(1, 1));
+                          MRB_ARGS_REQ(1));
   mrb_define_class_method(mrb, setcred_cls, "flags", mrb_setcred_flags,
                           MRB_ARGS_NONE());
 }

@@ -49,12 +49,12 @@ class SetTest < Test
     assert_nil SetCred.set(supp_groups: [0])
   end
 
-  def test_set_with_an_explicit_flag
-    assert_nil SetCred.set({uid: 0}, SetCred.flags[:uid])
-  end
-
   def test_set_without_credentials
     assert_nil SetCred.set({})
+  end
+
+  def test_set_with_too_many_arguments
+    assert_raise(ArgumentError) { SetCred.set({uid: 0}, SetCred.flags[:uid]) }
   end
 
   def test_set_with_an_unknown_credential
@@ -76,10 +76,6 @@ class SetTest < Test
   def test_set_with_a_non_array_group_list
     assert_raise(TypeError) { SetCred.set(groups: 0) }
   end
-
-  def test_set_with_an_unknown_flag
-    assert_raise(Errno::EINVAL) { SetCred.set({uid: 0}, 0x100) }
-  end
 end
 
 ##
@@ -93,6 +89,5 @@ class TransitionTest < Test
 
     # Dropped: the effective user id is no longer 0.
     assert_raise(Errno::EPERM) { SetCred.set(uid: 0) }
-    assert_raise(Errno::EPERM) { SetCred.set({uid: 0}, SetCred.flags[:uid]) }
   end
 end
