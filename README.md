@@ -83,6 +83,7 @@ C boundary as the value.
 p SetCred.flags
 p SetCred.flags[:uid]
 p SetCred.flags[:ruid]
+p SetCred.flags.keys
 # etc
 ```
 
