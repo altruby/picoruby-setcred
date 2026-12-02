@@ -18,7 +18,7 @@ $(BUILD_STAMP): mrbgem.rake $(BUILD_CONFIG) $(SOURCES)
 	touch $(BUILD_STAMP)
 
 test: build
-	ruby tool/picotest.rb
+	ruby test/runner.rb
 
 clean:
 	rm -f $(BUILD_STAMP)

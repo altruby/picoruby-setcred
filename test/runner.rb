@@ -1,6 +1,6 @@
 ROOT = File.expand_path("..", __dir__)
 PICORUBY_DIR = File.expand_path(ENV["PICORUBY_DIR"] || "../picoruby", ROOT)
-TEST_DIR = File.join(ROOT, "test")
+TEST_DIR = __dir__
 PICORUBY = File.join(PICORUBY_DIR, "build", "picoruby-setcred", "bin", "picoruby")
 
 require File.join(PICORUBY_DIR, "mrbgems", "picoruby-picotest", "mrblib", "picotest")
