@@ -18,7 +18,7 @@ call can be used as an alternative to suid binaries
 since it can permit (at runtime) a transition of 
 user credentials from one set to another. For 
 example: a transition of the effective user id 
-from 1001 to 0. 
+from 1001 to 0, or the reverse. 
 
 ## Install
 
@@ -31,7 +31,7 @@ a checkout of mruby and picoruby.
     $ git clone https://github.com/altruby/picoruby-setcred
     $ cd picoruby-setcred
     $ make build
-    $ sudo ../picoruby/build/picoruby-setcred/bin/picoruby -e 'SetCred.apply!(uid: 0)'
+    $ mdo -u root ../picoruby/build/picoruby-setcred/bin/picoruby -e 'SetCred.set(uid: 1001)'
 
 ##### build_config.rb
 
