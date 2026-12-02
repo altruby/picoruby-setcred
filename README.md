@@ -77,7 +77,7 @@ SetCred.set(uid: 0, gid: 0, groups: [0, 5])
 The [SetCred.flags]() method returns a Hash
 that contains the name of a credential as the 
 key and the integer it references across the 
-C boundary as the value. 
+C boundary as the value. A few examples:
 
 ```ruby
 p SetCred.flags
